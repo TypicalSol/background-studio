@@ -1,0 +1,3050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Background Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;700&family=Press+Start+2P&family=Lilita+One&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --peach: #ffe1d3;
+  --cream: #fffaf3;
+  --brown: #65483e;
+  --pink: #f5b9ad;
+  --shadow: 0 8px 25px rgba(112, 75, 57, .10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff4ec;
+  color: var(--brown);
+  font-family: "Nunito", sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+.topbar {
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: "Fredoka", sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.brand span {
+  color: #e99c91;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.soft-button {
+  background: white;
+  color: var(--brown);
+  border-radius: 13px;
+  padding: 10px 15px;
+  box-shadow: 0 3px 10px rgba(100, 65, 45, .08);
+  transition: transform .15s;
+}
+
+.soft-button:hover {
+  transform: translateY(-2px);
+}
+
+.primary-button {
+  background: #e9a99d;
+  color: white;
+  font-weight: 800;
+}
+
+.intro {
+  text-align: center;
+  padding: 5px 15px 22px;
+}
+
+.intro h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(30px, 5vw, 43px);
+  margin: 5px 0;
+}
+
+.intro p {
+  margin: 5px 0;
+  color: #9d7b6e;
+}
+
+.workspace {
+  width: min(1450px, 95%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 22px;
+  align-items: start;
+}
+
+.preview-column {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+}
+
+.preview-card,
+.editor-card {
+  background: var(--cream);
+  border: 1px solid rgba(160, 110, 85, .12);
+  border-radius: 23px;
+  box-shadow: var(--shadow);
+}
+
+.preview-card {
+  padding: 15px;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.preview-heading strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 19px;
+}
+
+.preview-heading span {
+  color: #a98a7c;
+  font-size: 12px;
+}
+
+.canvas-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #f8d8cd;
+  position: relative;
+}
+
+#studioCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.canvas-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.canvas-tools button {
+  flex: 1;
+  min-width: 90px;
+}
+
+.scroll-hint {
+  text-align: center;
+  color: #b29285;
+  font-size: 12px;
+  padding: 12px 0 2px;
+}
+
+.hold-scroll {
+  position: fixed;
+  left: 50%;
+  bottom: 17px;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e9a99d;
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 5px 18px rgba(100, 65, 45, .2);
+  user-select: none;
+  touch-action: none;
+}
+
+.hold-scroll:active {
+  background: #d98e83;
+}
+
+.editor-card {
+  padding: 15px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.tab {
+  padding: 10px 5px;
+  border-radius: 11px;
+  background: #f8eee7;
+  color: #927366;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tab.active {
+  background: #e9b1a5;
+  color: white;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.section {
+  padding: 13px 0;
+  border-bottom: 1px solid #f0e4db;
+}
+
+.section:last-child {
+  border-bottom: 0;
+}
+
+.section h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.section p {
+  color: #a78a7c;
+  font-size: 12px;
+  margin: 5px 0 10px;
+}
+
+.control {
+  margin: 11px 0;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #df9c91;
+}
+
+input[type="color"] {
+  width: 42px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  border: 1px solid #ead9ce;
+  background: white;
+  border-radius: 11px;
+  padding: 10px;
+  color: var(--brown);
+  outline: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: #dba197;
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-choice {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #927366;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.swatch {
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 7px rgba(100, 65, 45, .08);
+}
+
+.swatch.selected {
+  border-color: #c47f73;
+}
+
+.swatch-color {
+  height: 43px;
+}
+
+.swatch-name {
+  font-size: 10px;
+  padding: 5px 2px;
+  text-align: center;
+  color: #876c60;
+  font-weight: 800;
+}
+
+.pattern-grid,
+.sticker-grid,
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.choice {
+  min-height: 68px;
+  background: white;
+  color: #82665b;
+  border-radius: 13px;
+  border: 2px solid transparent;
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(100, 65, 45, .06);
+}
+
+.choice .symbol {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 3px;
+}
+
+.choice.selected {
+  border-color: #dfa197;
+  background: #fff2ed;
+}
+
+.sticker-choice {
+  min-height: 76px;
+}
+
+.sticker-choice canvas {
+  width: 43px;
+  height: 43px;
+  display: block;
+  margin: 0 auto 3px;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.action-row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.action-row button {
+  flex: 1;
+  min-width: 75px;
+}
+
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: white;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.layer.selected {
+  outline: 2px solid #e2a69b;
+}
+
+.layer-name {
+  flex: 1;
+  font-weight: 800;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layer button {
+  background: #f8eee7;
+  color: #896c60;
+  border-radius: 7px;
+  padding: 5px 7px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 9px 0;
+}
+
+.check-row input {
+  accent-color: #d9988e;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px 90px;
+  color: #b29285;
+  font-size: 12px;
+}
+
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-column {
+    position: sticky;
+    top: 0;
+  }
+
+  .canvas-wrap {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace {
+    width: 96%;
+  }
+
+  .preview-card,
+  .editor-card {
+    padding: 10px;
+    border-radius: 17px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .choice {
+    min-height: 62px;
+  }
+}
+
+/* FULLSCREEN PREVIEW — VIEWPORT-LOCKED, NO PAGE SCROLL */
+.fullscreen-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 999999 !important;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  background: #211d2a;
+}
+.fullscreen-overlay.open { display: flex !important; }
+.fullscreen-inner {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.fullscreen-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  gap: 12px;
+  padding: 5px;
+}
+.fullscreen-toolbar strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+}
+.fullscreen-canvas-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#fullscreenCanvas {
+  display: block;
+  flex: 0 1 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 50px rgba(0,0,0,.35);
+}
+.fullscreen-close {
+  flex: 0 0 auto;
+  background: #fff4ec;
+  color: #65483e;
+  border-radius: 12px;
+  padding: 10px 15px;
+  font-weight: 800;
+}
+html.fullscreen-open, body.fullscreen-open { overflow: hidden !important; }
+
+/* LOCKER IS ALSO A TRUE VIEWPORT MODAL */
+.locker-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 999998 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+.locker-overlay.open { display: flex !important; }
+.locker-window {
+  max-height: calc(100dvh - 36px);
+  overscroll-behavior: contain;
+}
+
+/* WALLPAPER LOCKER */
+.locker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(65, 43, 39, .48);
+  backdrop-filter: blur(5px);
+}
+.locker-overlay.open {
+  display: flex;
+}
+.locker-window {
+  width: min(850px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fffaf3;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 20px 70px rgba(50,30,20,.25);
+}
+.locker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.locker-header h2 {
+  font-family: "Fredoka", sans-serif;
+  margin: 0;
+  font-size: 25px;
+}
+.locker-save-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.locker-save-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ead9ce;
+  background: white;
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: var(--brown);
+}
+.locker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+.locker-empty {
+  color: #a78a7c;
+  text-align: center;
+  padding: 35px 10px;
+  background: #fff4ec;
+  border-radius: 14px;
+}
+.wallpaper-card {
+  background: white;
+  border: 1px solid #f0e4db;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.wallpaper-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  object-fit: cover;
+  background: #f8d8cd;
+}
+.wallpaper-info {
+  padding: 9px;
+}
+.wallpaper-name {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  margin-bottom: 3px;
+}
+.wallpaper-date {
+  color: #a78a7c;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.wallpaper-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wallpaper-actions button {
+  flex: 1;
+  min-width: 55px;
+  border-radius: 8px;
+  padding: 7px 5px;
+  background: #f8eee7;
+  color: #82665b;
+  font-size: 11px;
+  font-weight: 800;
+}
+.wallpaper-actions button.load-wallpaper {
+  background: #e9b1a5;
+  color: white;
+}
+@media (max-width: 520px) {
+  .locker-save-row {
+    flex-direction: column;
+  }
+  .locker-window {
+    padding: 13px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">Background <span>Studio</span> ✿</div>
+
+  <div class="top-actions">
+    <button class="soft-button" id="undoBtn">↶ Undo</button>
+    <button class="soft-button" id="redoBtn">↷ Redo</button>
+    <button class="soft-button" id="lockerBtn">🔒 Wallpaper locker</button>
+    <button class="soft-button" id="saveBtn">Save</button>
+    <button class="soft-button primary-button" id="downloadBtn">Download PNG</button>
+  </div>
+</header>
+
+<div class="intro">
+<p>Your own little background-making playground</p>
+</div>
+
+<main class="workspace">
+
+  <section class="preview-column">
+    <div class="preview-card">
+      <div class="preview-heading">
+        <strong>Your background</strong>
+        <span>16:10 canvas</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="studioCanvas" width="1200" height="750"></canvas>
+      </div>
+
+      <div class="canvas-tools">
+        <button class="soft-button primary-button" id="fullscreenBtn">⛶ Fullscreen</button>
+        <button class="soft-button" id="duplicateBtn">Duplicate</button>
+        <button class="soft-button" id="deleteBtn">Delete</button>
+        <button class="soft-button" id="applyBtn">Apply to page</button>
+      </div>
+
+      <div class="scroll-hint">
+        Select something on the canvas to edit it
+      </div>
+    </div>
+  </section>
+
+  <section class="editor-card">
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="background">Background</button>
+      <button class="tab" data-tab="stickers">Stickers</button>
+      <button class="tab" data-tab="patterns">Patterns</button>
+      <button class="tab" data-tab="text">Text</button>
+      <button class="tab" data-tab="effects">Effects</button>
+      <button class="tab" data-tab="layers">Layers</button>
+    </nav>
+
+    <!-- BACKGROUND -->
+
+    <div class="panel active" id="background">
+      <div class="section">
+        <h3>Gradient colors</h3>
+
+        <div class="two-column">
+          <div class="control">
+            <label>First color</label>
+            <input type="color" id="bgColor1" value="#f8c9bb">
+          </div>
+
+          <div class="control">
+            <label>Second color</label>
+            <input type="color" id="bgColor2" value="#fff0d8">
+          </div>
+        </div>
+
+        <div class="control">
+          <label>Gradient angle <span id="angleValue">135°</span></label>
+          <input type="range" id="bgAngle" min="0" max="360" value="135">
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Ready-made scenes</h3>
+        <p>Click one to instantly change your background</p>
+
+        <div class="scene-grid" id="sceneGrid"></div>
+      </div>
+
+      <div class="section">
+        <h3>Surprise me</h3>
+        <button class="soft-button primary-button" id="randomBtn" style="width:100%">
+          ✨ Randomize everything
+        </button>
+      </div>
+    </div>
+
+    <!-- STICKERS -->
+
+    <div class="panel" id="stickers">
+      <div class="section">
+        <h3>Sticker collection</h3>
+        <p>Click a sticker to place it on your canvas</p>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+
+      <div class="section">
+        <h3>Sticker colors</h3>
+        <p>Select a sticker on the canvas first</p>
+
+        <div class="color-row">
+          <div class="color-choice">
+            Main <input type="color" id="stickerMain" value="#f3a8a2">
+          </div>
+          <div class="color-choice">
+            Second <input type="color" id="stickerSecond" value="#fff0d8">
+          </div>
+          <div class="color-choice">
+            Detail <input type="color" id="stickerDetail" value="#9a6b65">
+          </div>
+        </div>
+
+        <div class="control">
+          <label>Outline color</label>
+          <input type="color" id="stickerOutline" value="#805e58">
+        </div>
+
+        <div class="control">
+          <label>Outline width <span id="outlineValue">5</span></label>
+          <input type="range" id="outlineWidth" min="0" max="14" value="5">
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Selected sticker</h3>
+
+        <div class="control">
+          <label>Size <span id="stickerSizeValue">150</span></label>
+          <input type="range" id="stickerSize" min="35" max="400" value="150">
+        </div>
+
+        <div class="control">
+          <label>Rotation <span id="stickerRotationValue">0°</span></label>
+          <input type="range" id="stickerRotation" min="-180" max="180" value="0">
+        </div>
+
+        <div class="control">
+          <label>Opacity <span id="stickerOpacityValue">100%</span></label>
+          <input type="range" id="stickerOpacity" min="10" max="100" value="100">
+        </div>
+
+        <div class="control">
+          <label>Animation</label>
+          <select id="stickerAnimation">
+            <option value="none">Still</option>
+            <option value="float">Float</option>
+            <option value="bounce">Bounce</option>
+            <option value="wiggle">Wiggle</option>
+            <option value="spin">Spin</option>
+            <option value="pulse">Pulse</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Sticker packs</h3>
+        <div class="two-column">
+          <button class="soft-button" data-pack="cloud">☁ Cloud pack</button>
+          <button class="soft-button" data-pack="star">★ Star pack</button>
+          <button class="soft-button" data-pack="flower">✿ Flower pack</button>
+          <button class="soft-button" data-pack="confetti">✧ Confetti pack</button>
+        </div>
+        <div class="control">
+          <label>Pack amount <span id="packCountValue">8</span></label>
+          <input type="range" id="packCount" min="2" max="25" value="8">
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERNS -->
+
+    <div class="panel" id="patterns">
+      <div class="section">
+        <h3>Choose a pattern</h3>
+        <p>Click to apply it immediately</p>
+        <div class="pattern-grid" id="patternGrid"></div>
+      </div>
+
+      <div class="section">
+        <h3>Pattern settings</h3>
+
+        <div class="control">
+          <label>Pattern color</label>
+          <input type="color" id="patternColor" value="#ffffff">
+        </div>
+
+        <div class="control">
+          <label>Pattern size <span id="patternSizeValue">65</span></label>
+          <input type="range" id="patternSize" min="15" max="180" value="65">
+        </div>
+
+        <div class="control">
+          <label>Opacity <span id="patternOpacityValue">35%</span></label>
+          <input type="range" id="patternOpacity" min="5" max="100" value="35">
+        </div>
+
+        <div class="control">
+          <label>Movement</label>
+          <select id="patternMovement">
+            <option value="none">Still</option>
+            <option value="horizontal">Horizontal</option>
+            <option value="vertical">Vertical</option>
+            <option value="diagonal">Diagonal</option>
+            <option value="pulse">Pulse</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label>Movement speed <span id="patternSpeedValue">1</span></label>
+          <input type="range" id="patternSpeed" min="0" max="5" step=".1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXT -->
+
+    <div class="panel" id="text">
+      <div class="section">
+        <h3>Your text</h3>
+        <p>Type below and it appears on the canvas instantly</p>
+
+        <input type="text" id="textContent" placeholder="Write something cute...">
+
+        <div class="control">
+          <label>Font</label>
+          <select id="textFont">
+            <option value="Bubbly">Bubbly</option>
+            <option value="Soft">Soft</option>
+            <option value="Rounded">Rounded</option>
+            <option value="Handwritten">Handwritten</option>
+            <option value="Pixel">Pixel</option>
+            <option value="Bold">Bold</option>
+            <option value="Elegant">Elegant</option>
+            <option value="Simple">Simple</option>
+            <option value="Typewriter">Typewriter</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label>Text color</label>
+          <input type="color" id="textColor" value="#ffffff">
+        </div>
+
+        <div class="control">
+          <label>Text size <span id="textSizeValue">75</span></label>
+          <input type="range" id="textSize" min="20" max="180" value="75">
+        </div>
+
+        <div class="control">
+          <label>Text animation</label>
+          <select id="textAnimation">
+            <option value="none">Still</option>
+            <option value="float">Float</option>
+            <option value="pulse">Pulse</option>
+            <option value="wiggle">Wiggle</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- EFFECTS -->
+
+    <div class="panel" id="effects">
+      <div class="section">
+        <h3>Atmosphere</h3>
+
+        <div class="control">
+          <label>Glow <span id="glowValue">0</span></label>
+          <input type="range" id="glow" min="0" max="50" value="0">
+        </div>
+
+        <div class="control">
+          <label>Vignette <span id="vignetteValue">0</span></label>
+          <input type="range" id="vignette" min="0" max="100" value="0">
+        </div>
+
+        <div class="control">
+          <label>Film grain <span id="grainValue">0</span></label>
+          <input type="range" id="grain" min="0" max="35" value="0">
+        </div>
+
+        <div class="control">
+          <label>Floating sparkles <span id="sparkleValue">0</span></label>
+          <input type="range" id="sparkles" min="0" max="50" value="0">
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="frameToggle">
+          Add a soft border frame
+        </label>
+      </div>
+    </div>
+
+    <!-- LAYERS -->
+
+    <div class="panel" id="layers">
+      <div class="section">
+        <h3>Layers</h3>
+        <p>Select, lock, reorder, or delete objects</p>
+        <div class="layer-list" id="layerList"></div>
+      </div>
+
+      <div class="section">
+        <h3>Project</h3>
+
+        <div class="action-row">
+          <button class="soft-button" id="clearBtn">Clear canvas</button>
+          <button class="soft-button" id="loadBtn">Load save</button>
+        </div>
+
+        <div class="action-row" style="margin-top:8px">
+          <button class="soft-button" id="deleteSaveBtn">Delete save</button>
+          <button class="soft-button" id="applyBtn2">Apply to page</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+
+<!-- FULLSCREEN WALLPAPER PREVIEW -->
+<div class="fullscreen-overlay" id="fullscreenOverlay" aria-hidden="true">
+  <div class="fullscreen-inner">
+    <div class="fullscreen-toolbar">
+      <strong>Wallpaper preview</strong>
+      <button class="fullscreen-close" id="exitFullscreenBtn">✕ Exit fullscreen</button>
+    </div>
+    <div class="fullscreen-canvas-wrap">
+      <canvas id="fullscreenCanvas" width="1200" height="750"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED WALLPAPER LOCKER -->
+<div class="locker-overlay" id="lockerOverlay" aria-hidden="true">
+  <div class="locker-window">
+    <div class="locker-header">
+      <h2>🔒 Wallpaper locker</h2>
+      <button class="soft-button" id="closeLockerBtn">✕ Close</button>
+    </div>
+    <p style="color:#a78a7c;font-size:13px;margin:0 0 13px">
+      Keep your favorite wallpapers here — give each one a name, then load it whenever you want
+    </p>
+    <div class="locker-save-row">
+      <input id="wallpaperNameInput" type="text" maxlength="45" placeholder="Name this wallpaper...">
+      <button class="soft-button primary-button" id="saveWallpaperBtn">＋ Save current wallpaper</button>
+    </div>
+    <div class="locker-grid" id="lockerGrid"></div>
+  </div>
+</div>
+
+<button class="hold-scroll" id="holdScroll" aria-label="Hold to scroll down">↓</button>
+
+<footer>
+  Made with a little bit of creativity ✿
+</footer>
+
+<script>
+/* =========================================================
+   BACKGROUND STUDIO
+   Main setup
+========================================================= */
+
+const canvas = document.getElementById("studioCanvas");
+const ctx = canvas.getContext("2d");
+
+const W = canvas.width;
+const H = canvas.height;
+
+let objects = [];
+let selectedId = null;
+let nextId = 1;
+let dragging = false;
+let dragOffset = { x: 0, y: 0 };
+let history = [];
+let historyIndex = -1;
+let lastFrame = 0;
+let animationTime = 0;
+let pageBackgroundCanvas = null;
+let pageBackgroundActive = false;
+let appliedBackgroundSnapshot = null;
+
+const state = {
+  bg1: "#f8c9bb",
+  bg2: "#fff0d8",
+  angle: 135,
+  pattern: "none",
+  patternColor: "#ffffff",
+  patternSize: 65,
+  patternOpacity: 35,
+  patternMovement: "none",
+  patternSpeed: 1,
+  glow: 0,
+  vignette: 0,
+  grain: 0,
+  sparkles: 0,
+  frame: false
+};
+
+const fontMap = {
+  Bubbly: '"Fredoka", sans-serif',
+  Soft: '"Nunito", sans-serif',
+  Rounded: '"Quicksand", sans-serif',
+  Handwritten: '"Caveat", cursive',
+  Pixel: '"Press Start 2P", monospace',
+  Bold: '"Lilita One", sans-serif',
+  Elegant: '"Playfair Display", serif',
+  Simple: 'Arial, sans-serif',
+  Typewriter: 'monospace'
+};
+
+const scenes = [
+  { name: "Peachy", a: "#f6c2b5", b: "#fff0d9" },
+  { name: "Lavender", a: "#c9b8e9", b: "#f5e5fa" },
+  { name: "Ocean", a: "#9ed4dc", b: "#d8f3ee" },
+  { name: "Strawberry", a: "#f4a9b9", b: "#ffe1dc" },
+  { name: "Mint", a: "#a9d9c1", b: "#e8f4d9" },
+  { name: "Dreamy", a: "#b8b9ed", b: "#f5d9f0" },
+  { name: "Sunset", a: "#f4ae91", b: "#f7d5a7" },
+  { name: "Milktea", a: "#c7a18d", b: "#f0d9bc" },
+  { name: "Night", a: "#34395f", b: "#7774a9" },
+  { name: "Taro", a: "#b5a0d1", b: "#ead8ef" },
+  { name: "Lemon", a: "#f3df91", b: "#fff5d1" },
+  { name: "Forest", a: "#7eaa91", b: "#d1e4b8" }
+];
+
+const stickerTypes = [
+  "flower", "cloud", "star", "mushroom",
+  "cat", "bow", "planet", "leaf",
+  "crystal", "moon", "heart", "butterfly"
+];
+
+const patternTypes = [
+  ["dots", "●"],
+  ["checker", "▦"],
+  ["grid", "▤"],
+  ["stripes", "▥"],
+  ["waves", "〰"],
+  ["zigzag", "⌁"],
+  ["stars", "★"],
+  ["flowers", "✿"],
+  ["hearts", "♡"]
+];
+
+function uid() {
+  return nextId++;
+}
+
+function getSelected() {
+  return objects.find(o => o.id === selectedId) || null;
+}
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function hexToRgba(hex, alpha) {
+  const value = hex.replace("#", "");
+  const number = parseInt(value, 16);
+  const r = (number >> 16) & 255;
+  const g = (number >> 8) & 255;
+  const b = number & 255;
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function checkpoint() {
+  const snapshot = JSON.stringify({ objects, state });
+  history = history.slice(0, historyIndex + 1);
+  history.push(snapshot);
+
+  if (history.length > 60) {
+    history.shift();
+  }
+
+  historyIndex = history.length - 1;
+  updateUndoButtons();
+}
+
+function restoreSnapshot(snapshot) {
+  const data = JSON.parse(snapshot);
+  objects = data.objects || [];
+  Object.assign(state, data.state || {});
+  selectedId = null;
+  syncControls();
+  renderLayers();
+  render();
+}
+
+function undo() {
+  if (historyIndex <= 0) return;
+  historyIndex--;
+  restoreSnapshot(history[historyIndex]);
+  updateUndoButtons();
+}
+
+function redo() {
+  if (historyIndex >= history.length - 1) return;
+  historyIndex++;
+  restoreSnapshot(history[historyIndex]);
+  updateUndoButtons();
+}
+
+function updateUndoButtons() {
+  document.getElementById("undoBtn").disabled = historyIndex <= 0;
+  document.getElementById("redoBtn").disabled = historyIndex >= history.length - 1;
+}
+
+document.getElementById("undoBtn").addEventListener("click", undo);
+document.getElementById("redoBtn").addEventListener("click", redo);
+
+
+/* =========================================================
+   DRAWING HELPERS
+========================================================= */
+
+function roundedRect(context, x, y, w, h, radius) {
+  context.beginPath();
+  context.roundRect(x, y, w, h, radius);
+}
+
+function drawFlower(context, o) {
+  const r = o.size * .19;
+
+  context.fillStyle = o.color1;
+
+  for (let i = 0; i < 8; i++) {
+    const angle = Math.PI * 2 * i / 8;
+    const x = Math.cos(angle) * r * 1.35;
+    const y = Math.sin(angle) * r * 1.35;
+
+    context.beginPath();
+    context.ellipse(x, y, r * .72, r, angle, 0, Math.PI * 2);
+    context.fill();
+    context.stroke();
+  }
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.arc(0, 0, r * .78, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color3;
+  context.beginPath();
+  context.arc(-r * .18, -r * .12, r * .13, 0, Math.PI * 2);
+  context.arc(r * .18, -r * .12, r * .13, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawCloud(context, o) {
+  const s = o.size;
+
+  context.beginPath();
+  context.arc(-s * .23, s * .03, s * .22, Math.PI, 0);
+  context.arc(0, -s * .16, s * .29, Math.PI, 0);
+  context.arc(s * .25, s * .02, s * .22, Math.PI, 0);
+  context.lineTo(s * .48, s * .19);
+  context.quadraticCurveTo(s * .48, s * .29, s * .35, s * .29);
+  context.lineTo(-s * .35, s * .29);
+  context.quadraticCurveTo(-s * .49, s * .29, -s * .48, s * .16);
+  context.closePath();
+
+  context.fillStyle = o.color1;
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color3;
+  context.beginPath();
+  context.arc(-s * .14, s * .10, s * .025, 0, Math.PI * 2);
+  context.arc(s * .14, s * .10, s * .025, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawStar(context, o) {
+  const s = o.size * .45;
+  context.beginPath();
+
+  for (let i = 0; i < 10; i++) {
+    const angle = -Math.PI / 2 + i * Math.PI / 5;
+    const radius = i % 2 === 0 ? s : s * .45;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    if (i === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
+  }
+
+  context.closePath();
+  context.fillStyle = o.color1;
+  context.fill();
+  context.stroke();
+}
+
+function drawMushroom(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.moveTo(-s * .17, 0);
+  context.lineTo(-s * .13, s * .38);
+  context.quadraticCurveTo(0, s * .46, s * .13, s * .38);
+  context.lineTo(s * .17, 0);
+  context.closePath();
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.moveTo(-s * .43, 0);
+  context.bezierCurveTo(-s * .38, -s * .42, s * .38, -s * .42, s * .43, 0);
+  context.quadraticCurveTo(0, s * .19, -s * .43, 0);
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color3;
+
+  for (const [x, y] of [[-.19, -.12], [.12, -.16], [.27, -.02], [-.03, -.25]]) {
+    context.beginPath();
+    context.arc(x * s, y * s, s * .035, 0, Math.PI * 2);
+    context.fill();
+  }
+}
+
+function drawCat(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.moveTo(-s * .37, -s * .17);
+  context.quadraticCurveTo(-s * .4, -s * .49, -s * .13, -s * .36);
+  context.quadraticCurveTo(0, -s * .43, s * .13, -s * .36);
+  context.quadraticCurveTo(s * .4, -s * .49, s * .37, -s * .17);
+  context.quadraticCurveTo(s * .47, s * .35, 0, s * .39);
+  context.quadraticCurveTo(-s * .47, s * .35, -s * .37, -s * .17);
+  context.closePath();
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color3;
+  context.beginPath();
+  context.arc(-s * .15, s * .04, s * .025, 0, Math.PI * 2);
+  context.arc(s * .15, s * .04, s * .025, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.moveTo(-s * .045, s * .13);
+  context.lineTo(s * .045, s * .13);
+  context.lineTo(0, s * .18);
+  context.closePath();
+  context.fill();
+
+  context.strokeStyle = o.color3;
+  context.lineWidth = Math.max(2, s * .012);
+  context.beginPath();
+  context.moveTo(0, s * .18);
+  context.quadraticCurveTo(-s * .05, s * .25, -s * .11, s * .21);
+  context.moveTo(0, s * .18);
+  context.quadraticCurveTo(s * .05, s * .25, s * .11, s * .21);
+  context.stroke();
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.arc(-s * .22, s * .15, s * .055, 0, Math.PI * 2);
+  context.arc(s * .22, s * .15, s * .055, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawBow(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.moveTo(0, 0);
+  context.quadraticCurveTo(-s * .55, -s * .5, -s * .48, -s * .15);
+  context.quadraticCurveTo(-s * .36, s * .15, 0, 0);
+  context.fill();
+  context.stroke();
+
+  context.beginPath();
+  context.moveTo(0, 0);
+  context.quadraticCurveTo(s * .55, -s * .5, s * .48, -s * .15);
+  context.quadraticCurveTo(s * .36, s * .15, 0, 0);
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.arc(0, 0, s * .12, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+}
+
+function drawPlanet(context, o) {
+  const s = o.size;
+
+  context.strokeStyle = o.color2;
+  context.lineWidth = s * .12;
+  context.beginPath();
+  context.ellipse(0, 0, s * .48, s * .18, -.28, 0, Math.PI * 2);
+  context.stroke();
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.arc(0, 0, s * .29, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color3;
+  context.beginPath();
+  context.arc(-s * .09, -s * .07, s * .035, 0, Math.PI * 2);
+  context.arc(s * .1, s * .08, s * .025, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawLeaf(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.moveTo(0, s * .45);
+  context.bezierCurveTo(-s * .58, s * .13, -s * .42, -s * .49, 0, -s * .43);
+  context.bezierCurveTo(s * .55, -s * .37, s * .54, s * .17, 0, s * .45);
+  context.fill();
+  context.stroke();
+
+  context.strokeStyle = o.color3;
+  context.lineWidth = Math.max(2, s * .018);
+  context.beginPath();
+  context.moveTo(-s * .29, s * .23);
+  context.quadraticCurveTo(0, 0, s * .29, -s * .24);
+  context.stroke();
+}
+
+function drawCrystal(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.moveTo(0, -s * .48);
+  context.lineTo(s * .31, -s * .17);
+  context.lineTo(s * .22, s * .39);
+  context.lineTo(0, s * .49);
+  context.lineTo(-s * .22, s * .39);
+  context.lineTo(-s * .31, -s * .17);
+  context.closePath();
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.moveTo(0, -s * .48);
+  context.lineTo(0, s * .49);
+  context.lineTo(s * .22, s * .39);
+  context.lineTo(s * .31, -s * .17);
+  context.closePath();
+  context.fill();
+}
+
+function drawMoon(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.arc(0, 0, s * .43, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+
+  context.globalCompositeOperation = "destination-out";
+  context.beginPath();
+  context.arc(s * .23, -s * .15, s * .4, 0, Math.PI * 2);
+  context.fill();
+  context.globalCompositeOperation = "source-over";
+}
+
+function drawHeart(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.moveTo(0, s * .38);
+  context.bezierCurveTo(-s * .72, -s * .05, -s * .34, -s * .58, 0, -s * .28);
+  context.bezierCurveTo(s * .34, -s * .58, s * .72, -s * .05, 0, s * .38);
+  context.fill();
+  context.stroke();
+}
+
+function drawButterfly(context, o) {
+  const s = o.size;
+
+  context.fillStyle = o.color1;
+  context.beginPath();
+  context.ellipse(-s * .21, -s * .15, s * .22, s * .29, -.5, 0, Math.PI * 2);
+  context.ellipse(s * .21, -s * .15, s * .22, s * .29, .5, 0, Math.PI * 2);
+  context.ellipse(-s * .2, s * .2, s * .17, s * .22, .5, 0, Math.PI * 2);
+  context.ellipse(s * .2, s * .2, s * .17, s * .22, -.5, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = o.color2;
+  context.beginPath();
+  context.roundRect(-s * .035, -s * .27, s * .07, s * .58, s * .04);
+  context.fill();
+  context.stroke();
+}
+
+const stickerDrawers = {
+  flower: drawFlower,
+  cloud: drawCloud,
+  star: drawStar,
+  mushroom: drawMushroom,
+  cat: drawCat,
+  bow: drawBow,
+  planet: drawPlanet,
+  leaf: drawLeaf,
+  crystal: drawCrystal,
+  moon: drawMoon,
+  heart: drawHeart,
+  butterfly: drawButterfly
+};
+
+function drawSticker(context, o) {
+  context.save();
+  context.translate(o.x, o.y);
+
+  const motion = getMotion(o, animationTime);
+  context.translate(motion.x, motion.y);
+  context.rotate((o.rotation || 0) + motion.rotation);
+  context.scale(motion.scale, motion.scale);
+  context.globalAlpha = o.opacity / 100;
+
+  context.lineWidth = o.outlineWidth;
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  context.strokeStyle = o.outline;
+
+  const drawer = stickerDrawers[o.type];
+  if (drawer) drawer(context, o);
+
+  context.restore();
+}
+
+function getMotion(o, time) {
+  const speed = o.motionSpeed || 1;
+  const t = time * speed;
+
+  switch (o.animation) {
+    case "float":
+      return {
+        x: 0,
+        y: Math.sin(t * 1.6 + o.phase) * 12,
+        rotation: 0,
+        scale: 1
+      };
+
+    case "bounce":
+      return {
+        x: 0,
+        y: Math.abs(Math.sin(t * 2 + o.phase)) * -17,
+        rotation: 0,
+        scale: 1
+      };
+
+    case "wiggle":
+      return {
+        x: 0,
+        y: 0,
+        rotation: Math.sin(t * 2.5 + o.phase) * .12,
+        scale: 1
+      };
+
+    case "spin":
+      return {
+        x: 0,
+        y: 0,
+        rotation: t * .8,
+        scale: 1
+      };
+
+    case "pulse":
+      return {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1 + Math.sin(t * 2 + o.phase) * .09
+      };
+
+    default:
+      return { x: 0, y: 0, rotation: 0, scale: 1 };
+  }
+}
+
+
+/* =========================================================
+   OBJECTS AND TEXT
+========================================================= */
+
+function makeSticker(type, x, y, size = 150) {
+  return {
+    id: uid(),
+    type,
+    x,
+    y,
+    size,
+    rotation: 0,
+    opacity: 100,
+    color1: "#f3a8a2",
+    color2: "#fff0d8",
+    color3: "#9a6b65",
+    outline: "#805e58",
+    outlineWidth: 5,
+    animation: "none",
+    motionSpeed: 1,
+    phase: random(0, 6)
+  };
+}
+
+function addSticker(type, x = W / 2, y = H / 2) {
+  checkpoint();
+  const sticker = makeSticker(type, x, y);
+  objects.push(sticker);
+  selectedId = sticker.id;
+  syncSelectedControls();
+  renderLayers();
+  render();
+}
+
+function getTextObject() {
+  return objects.find(o => o.type === "text");
+}
+
+function updateText() {
+  const content = document.getElementById("textContent").value;
+
+  let textObject = getTextObject();
+
+  if (!content.trim()) {
+    if (textObject) {
+      objects = objects.filter(o => o.id !== textObject.id);
+      if (selectedId === textObject.id) selectedId = null;
+      renderLayers();
+    }
+    render();
+    return;
+  }
+
+  if (!textObject) {
+    textObject = {
+      id: uid(),
+      type: "text",
+      x: W / 2,
+      y: H / 2,
+      content,
+      size: 75,
+      color: "#ffffff",
+      font: "Bubbly",
+      animation: "none",
+      phase: random(0, 6),
+      locked: false
+    };
+
+    objects.push(textObject);
+    selectedId = textObject.id;
+    renderLayers();
+  } else {
+    textObject.content = content;
+    textObject.font = document.getElementById("textFont").value;
+    textObject.color = document.getElementById("textColor").value;
+    textObject.size = Number(document.getElementById("textSize").value);
+    textObject.animation = document.getElementById("textAnimation").value;
+  }
+
+  render();
+}
+
+function drawText(context, o) {
+  context.save();
+
+  const motion = getMotion(o, animationTime);
+  context.translate(o.x + motion.x, o.y + motion.y);
+  context.rotate(motion.rotation);
+  context.scale(motion.scale, motion.scale);
+
+  context.fillStyle = o.color;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.font = `700 ${o.size}px ${fontMap[o.font] || fontMap.Bubbly}`;
+
+  context.shadowColor = "rgba(80,50,40,.16)";
+  context.shadowBlur = 7;
+
+  const lines = o.content.split("\n");
+  const lineHeight = o.size * 1.2;
+
+  lines.forEach((line, i) => {
+    context.fillText(
+      line,
+      0,
+      (i - (lines.length - 1) / 2) * lineHeight
+    );
+  });
+
+  context.restore();
+}
+
+
+/* =========================================================
+   BACKGROUND AND PATTERNS
+========================================================= */
+
+function drawBackground(context) {
+  const angle = state.angle * Math.PI / 180;
+  const length = Math.abs(W * Math.cos(angle)) + Math.abs(H * Math.sin(angle));
+
+  const cx = W / 2;
+  const cy = H / 2;
+  const dx = Math.cos(angle) * length / 2;
+  const dy = Math.sin(angle) * length / 2;
+
+  const gradient = context.createLinearGradient(
+    cx - dx, cy - dy,
+    cx + dx, cy + dy
+  );
+
+  gradient.addColorStop(0, state.bg1);
+  gradient.addColorStop(1, state.bg2);
+
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, W, H);
+}
+
+function drawPattern(context, time) {
+  if (state.pattern === "none") return;
+
+  const size = Math.max(12, state.patternSize);
+  let offsetX = 0;
+  let offsetY = 0;
+  let scale = 1;
+
+  const travel = time * state.patternSpeed * 20;
+
+  if (state.patternMovement === "horizontal") offsetX = travel;
+  if (state.patternMovement === "vertical") offsetY = travel;
+  if (state.patternMovement === "diagonal") {
+    offsetX = travel;
+    offsetY = travel;
+  }
+
+  if (state.patternMovement === "pulse") {
+    scale = 1 + Math.sin(time * 2) * .12;
+  }
+
+  context.save();
+  context.globalAlpha = state.patternOpacity / 100;
+
+  const tile = document.createElement("canvas");
+  tile.width = Math.ceil(size);
+  tile.height = Math.ceil(size);
+
+  const t = tile.getContext("2d");
+  t.fillStyle = state.patternColor;
+  t.strokeStyle = state.patternColor;
+  t.lineWidth = Math.max(1, size * .035);
+
+  const s = size;
+
+  switch (state.pattern) {
+    case "dots":
+      t.beginPath();
+      t.arc(s / 2, s / 2, s * .09, 0, Math.PI * 2);
+      t.fill();
+      break;
+
+    case "checker":
+      t.fillRect(0, 0, s / 2, s / 2);
+      t.fillRect(s / 2, s / 2, s / 2 + 1, s / 2 + 1);
+      break;
+
+    case "grid":
+      t.strokeRect(0, 0, s, s);
+      break;
+
+    case "stripes":
+      t.fillRect(0, 0, s * .22, s);
+      break;
+
+    case "waves":
+      t.beginPath();
+      t.moveTo(0, s * .5);
+      t.quadraticCurveTo(s * .25, s * .15, s * .5, s * .5);
+      t.quadraticCurveTo(s * .75, s * .85, s, s * .5);
+      t.stroke();
+      break;
+
+    case "zigzag":
+      t.beginPath();
+      t.moveTo(0, s * .3);
+      t.lineTo(s * .25, s * .7);
+      t.lineTo(s * .5, s * .3);
+      t.lineTo(s * .75, s * .7);
+      t.lineTo(s, s * .3);
+      t.stroke();
+      break;
+
+    case "stars":
+      t.font = `${s * .45}px serif`;
+      t.textAlign = "center";
+      t.textBaseline = "middle";
+      t.fillText("✦", s / 2, s / 2);
+      break;
+
+    case "flowers":
+      t.font = `${s * .48}px serif`;
+      t.textAlign = "center";
+      t.textBaseline = "middle";
+      t.fillText("✿", s / 2, s / 2);
+      break;
+
+    case "hearts":
+      t.font = `${s * .45}px serif`;
+      t.textAlign = "center";
+      t.textBaseline = "middle";
+      t.fillText("♡", s / 2, s / 2);
+      break;
+  }
+
+  const pattern = context.createPattern(tile, "repeat");
+
+  context.translate(
+    ((offsetX % size) + size) % size,
+    ((offsetY % size) + size) % size
+  );
+
+  context.scale(scale, scale);
+  context.fillStyle = pattern;
+  context.fillRect(-size, -size, W + size * 3, H + size * 3);
+
+  context.restore();
+}
+
+
+/* =========================================================
+   EFFECTS
+========================================================= */
+
+let grainCanvas = null;
+
+function createGrain() {
+  grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 500;
+  grainCanvas.height = 350;
+
+  const grainContext = grainCanvas.getContext("2d");
+  const image = grainContext.createImageData(500, 350);
+
+  let seed = 918273;
+
+  for (let i = 0; i < image.data.length; i += 4) {
+    seed = (seed * 16807) % 2147483647;
+    const value = seed % 256;
+
+    image.data[i] = value;
+    image.data[i + 1] = value;
+    image.data[i + 2] = value;
+    image.data[i + 3] = 90;
+  }
+
+  grainContext.putImageData(image, 0, 0);
+}
+
+function drawEffects(context, time) {
+  if (state.glow > 0) {
+    const glow = context.createRadialGradient(
+      W / 2, H / 2, 20,
+      W / 2, H / 2, W * .7
+    );
+
+    glow.addColorStop(0, `rgba(255,255,255,${state.glow / 250})`);
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+
+    context.fillStyle = glow;
+    context.fillRect(0, 0, W, H);
+  }
+
+  if (state.sparkles > 0) {
+    context.save();
+
+    for (let i = 0; i < state.sparkles; i++) {
+      const x = (i * 197 + Math.sin(time + i) * 24) % W;
+      const y = (i * 113 + Math.cos(time * .7 + i) * 24) % H;
+      const radius = 2 + (Math.sin(time * 2 + i) + 1) * 2;
+
+      context.globalAlpha = .25 + (Math.sin(time * 2 + i) + 1) * .25;
+      context.fillStyle = "#ffffff";
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    context.restore();
+  }
+
+  if (state.grain > 0 && grainCanvas) {
+    context.save();
+    context.globalAlpha = state.grain / 100;
+    context.globalCompositeOperation = "soft-light";
+    context.drawImage(grainCanvas, 0, 0, W, H);
+    context.restore();
+  }
+
+  if (state.vignette > 0) {
+    const gradient = context.createRadialGradient(
+      W / 2, H / 2, H * .15,
+      W / 2, H / 2, W * .72
+    );
+
+    gradient.addColorStop(0, "rgba(30,20,20,0)");
+    gradient.addColorStop(1, `rgba(30,20,20,${state.vignette / 170})`);
+
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, W, H);
+  }
+
+  if (state.frame) {
+    context.save();
+    context.strokeStyle = "rgba(255,255,255,.75)";
+    context.lineWidth = 12;
+    context.strokeRect(18, 18, W - 36, H - 36);
+    context.restore();
+  }
+}
+
+
+/* =========================================================
+   MAIN RENDER LOOP
+========================================================= */
+
+function drawScene(context, time, includeSelection = false) {
+  context.clearRect(0, 0, W, H);
+
+  drawBackground(context);
+  drawPattern(context, time);
+
+  objects.forEach(o => {
+    if (o.type === "text") drawText(context, o);
+    else drawSticker(context, o);
+  });
+
+  drawEffects(context, time);
+
+  if (includeSelection) {
+    const selected = getSelected();
+
+    if (selected && !selected.locked) {
+      context.save();
+      context.translate(selected.x, selected.y);
+      context.strokeStyle = "#ffffff";
+      context.lineWidth = 3;
+      context.setLineDash([9, 7]);
+
+      const size = selected.type === "text"
+        ? Math.max(100, selected.size * 3)
+        : selected.size * 1.2;
+
+      context.strokeRect(-size / 2, -size / 2, size, size);
+      context.restore();
+    }
+  }
+}
+
+function drawAppliedBackgroundSnapshot() {
+  if (!pageBackgroundActive || !pageBackgroundCanvas || !appliedBackgroundSnapshot) return;
+
+  const pageContext = pageBackgroundCanvas.getContext("2d");
+  const liveObjects = objects;
+  const liveState = { ...state };
+
+  try {
+    // Draw from a frozen copy so edits in the editor cannot leak into the page background
+    objects = JSON.parse(JSON.stringify(appliedBackgroundSnapshot.objects));
+    Object.keys(state).forEach(key => delete state[key]);
+    Object.assign(state, JSON.parse(JSON.stringify(appliedBackgroundSnapshot.state)));
+    drawScene(pageContext, animationTime, false);
+  } finally {
+    // Always restore the editor's live project, even if drawing fails
+    objects = liveObjects;
+    Object.keys(state).forEach(key => delete state[key]);
+    Object.assign(state, liveState);
+  }
+}
+
+function render() {
+  // Main editor preview always shows the current editable wallpaper
+  drawScene(ctx, animationTime, true);
+
+  // Fullscreen is a second view of that same editable wallpaper
+  const fullscreenCanvas = document.getElementById("fullscreenCanvas");
+  const fullscreenOverlay = document.getElementById("fullscreenOverlay");
+  if (fullscreenCanvas && fullscreenOverlay && fullscreenOverlay.classList.contains("open")) {
+    drawScene(fullscreenCanvas.getContext("2d"), animationTime, false);
+  }
+
+  // The page background only changes when Apply captures a new snapshot
+  drawAppliedBackgroundSnapshot();
+}
+
+function animate(timestamp) {
+  if (!lastFrame) lastFrame = timestamp;
+
+  const delta = Math.min((timestamp - lastFrame) / 1000, .05);
+  lastFrame = timestamp;
+  animationTime += delta;
+
+  render();
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+
+
+/* =========================================================
+   CANVAS SELECTION AND DRAGGING
+========================================================= */
+
+function pointerPosition(event) {
+  const rect = canvas.getBoundingClientRect();
+
+  return {
+    x: (event.clientX - rect.left) * W / rect.width,
+    y: (event.clientY - rect.top) * H / rect.height
+  };
+}
+
+function hitTest(x, y, o) {
+  const dx = x - o.x;
+  const dy = y - o.y;
+  const radius = o.type === "text"
+    ? Math.max(70, o.size * 1.5)
+    : o.size * .65;
+
+  return Math.abs(dx) <= radius && Math.abs(dy) <= radius;
+}
+
+canvas.addEventListener("pointerdown", event => {
+  const point = pointerPosition(event);
+
+  const found = [...objects].reverse().find(o => hitTest(point.x, point.y, o));
+
+  if (!found) {
+    selectedId = null;
+    renderLayers();
+    render();
+    return;
+  }
+
+  selectedId = found.id;
+  syncSelectedControls();
+  renderLayers();
+
+  if (!found.locked) {
+    dragging = true;
+    dragOffset.x = point.x - found.x;
+    dragOffset.y = point.y - found.y;
+    canvas.setPointerCapture(event.pointerId);
+  }
+
+  render();
+});
+
+canvas.addEventListener("pointermove", event => {
+  if (!dragging) return;
+
+  const selected = getSelected();
+  if (!selected) return;
+
+  const point = pointerPosition(event);
+  selected.x = point.x - dragOffset.x;
+  selected.y = point.y - dragOffset.y;
+  render();
+});
+
+canvas.addEventListener("pointerup", () => {
+  if (dragging) checkpoint();
+  dragging = false;
+});
+
+canvas.addEventListener("pointercancel", () => {
+  dragging = false;
+});
+
+
+/* =========================================================
+   STICKER CONTROLS
+========================================================= */
+
+function setSelectedProperty(property, value) {
+  const selected = getSelected();
+  if (!selected) return;
+
+  selected[property] = value;
+  render();
+}
+
+function syncSelectedControls() {
+  const selected = getSelected();
+
+  if (!selected) return;
+
+  if (selected.type !== "text") {
+    document.getElementById("stickerMain").value = selected.color1;
+    document.getElementById("stickerSecond").value = selected.color2;
+    document.getElementById("stickerDetail").value = selected.color3;
+    document.getElementById("stickerOutline").value = selected.outline;
+    document.getElementById("outlineWidth").value = selected.outlineWidth;
+    document.getElementById("stickerSize").value = selected.size;
+    document.getElementById("stickerRotation").value = selected.rotation;
+    document.getElementById("stickerOpacity").value = selected.opacity;
+    document.getElementById("stickerAnimation").value = selected.animation;
+
+    updateRangeLabels();
+  } else {
+    document.getElementById("textContent").value = selected.content;
+    document.getElementById("textFont").value = selected.font;
+    document.getElementById("textColor").value = selected.color;
+    document.getElementById("textSize").value = selected.size;
+    document.getElementById("textAnimation").value = selected.animation;
+
+    updateRangeLabels();
+  }
+}
+
+function updateRangeLabels() {
+  const labels = {
+    outlineValue: document.getElementById("outlineWidth").value,
+    stickerSizeValue: document.getElementById("stickerSize").value,
+    stickerRotationValue: document.getElementById("stickerRotation").value + "°",
+    stickerOpacityValue: document.getElementById("stickerOpacity").value + "%",
+    packCountValue: document.getElementById("packCount").value,
+    patternSizeValue: document.getElementById("patternSize").value,
+    patternOpacityValue: document.getElementById("patternOpacity").value + "%",
+    patternSpeedValue: document.getElementById("patternSpeed").value,
+    textSizeValue: document.getElementById("textSize").value,
+    glowValue: document.getElementById("glow").value,
+    vignetteValue: document.getElementById("vignette").value,
+    grainValue: document.getElementById("grain").value,
+    sparkleValue: document.getElementById("sparkles").value,
+    angleValue: document.getElementById("bgAngle").value + "°"
+  };
+
+  Object.entries(labels).forEach(([id, value]) => {
+    document.getElementById(id).textContent = value;
+  });
+}
+
+const stickerProperties = [
+  ["stickerMain", "color1"],
+  ["stickerSecond", "color2"],
+  ["stickerDetail", "color3"],
+  ["stickerOutline", "outline"],
+  ["outlineWidth", "outlineWidth"],
+  ["stickerSize", "size"],
+  ["stickerRotation", "rotation"],
+  ["stickerOpacity", "opacity"],
+  ["stickerAnimation", "animation"]
+];
+
+stickerProperties.forEach(([id, property]) => {
+  const element = document.getElementById(id);
+
+  element.addEventListener("input", () => {
+    const selected = getSelected();
+    if (!selected || selected.type === "text") return;
+
+    selected[property] = element.type === "range"
+      ? Number(element.value)
+      : element.value;
+
+    updateRangeLabels();
+    render();
+  });
+
+  element.addEventListener("change", checkpoint);
+});
+
+
+/* =========================================================
+   TEXT CONTROLS
+========================================================= */
+
+const textInputIds = [
+  "textContent", "textFont", "textColor",
+  "textSize", "textAnimation"
+];
+
+textInputIds.forEach(id => {
+  const element = document.getElementById(id);
+
+  element.addEventListener("input", () => {
+    if (id === "textSize") {
+      const textObject = getTextObject();
+      if (textObject) textObject.size = Number(element.value);
+    }
+
+    if (id === "textFont") {
+      const textObject = getTextObject();
+      if (textObject) textObject.font = element.value;
+    }
+
+    if (id === "textColor") {
+      const textObject = getTextObject();
+      if (textObject) textObject.color = element.value;
+    }
+
+    if (id === "textAnimation") {
+      const textObject = getTextObject();
+      if (textObject) textObject.animation = element.value;
+    }
+
+    updateRangeLabels();
+    updateText();
+  });
+
+  element.addEventListener("change", checkpoint);
+});
+
+
+/* =========================================================
+   SCENES
+========================================================= */
+
+function buildScenes() {
+  const grid = document.getElementById("sceneGrid");
+
+  scenes.forEach(scene => {
+    const button = document.createElement("button");
+    button.className = "swatch";
+
+    button.innerHTML = `
+      <div class="swatch-color" style="background:linear-gradient(135deg,${scene.a},${scene.b})"></div>
+      <div class="swatch-name">${scene.name}</div>
+    `;
+
+    button.addEventListener("click", () => {
+      checkpoint();
+
+      state.bg1 = scene.a;
+      state.bg2 = scene.b;
+
+      document.getElementById("bgColor1").value = scene.a;
+      document.getElementById("bgColor2").value = scene.b;
+
+      document.querySelectorAll(".swatch").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      render();
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+buildScenes();
+
+
+/* =========================================================
+   STICKER PICKER
+========================================================= */
+
+function drawStickerThumbnail(type, thumbnail) {
+  const thumbnailContext = thumbnail.getContext("2d");
+  thumbnailContext.clearRect(0, 0, 60, 60);
+
+  const preview = makeSticker(type, 30, 30, 38);
+  preview.color1 = "#efaaa2";
+  preview.color2 = "#fff0d8";
+  preview.color3 = "#8c625c";
+  preview.outline = "#805e58";
+  preview.outlineWidth = 2;
+
+  thumbnailContext.save();
+  thumbnailContext.translate(30, 30);
+  thumbnailContext.lineWidth = 2;
+  thumbnailContext.strokeStyle = preview.outline;
+  stickerDrawers[type](thumbnailContext, preview);
+  thumbnailContext.restore();
+}
+
+function buildStickerPicker() {
+  const grid = document.getElementById("stickerGrid");
+
+  stickerTypes.forEach(type => {
+    const button = document.createElement("button");
+    button.className = "choice sticker-choice";
+
+    const thumbnail = document.createElement("canvas");
+    thumbnail.width = 60;
+    thumbnail.height = 60;
+
+    drawStickerThumbnail(type, thumbnail);
+
+    const label = document.createElement("span");
+    label.textContent = type[0].toUpperCase() + type.slice(1);
+
+    button.appendChild(thumbnail);
+    button.appendChild(label);
+
+    button.addEventListener("click", () => {
+      addSticker(type);
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+buildStickerPicker();
+
+
+/* =========================================================
+   PATTERNS
+========================================================= */
+
+function buildPatternPicker() {
+  const grid = document.getElementById("patternGrid");
+
+  const noneButton = document.createElement("button");
+  noneButton.className = "choice";
+  noneButton.innerHTML = '<span class="symbol">✕</span>None';
+
+  noneButton.addEventListener("click", () => {
+    checkpoint();
+    state.pattern = "none";
+    updatePatternSelection(noneButton);
+    render();
+  });
+
+  grid.appendChild(noneButton);
+
+  patternTypes.forEach(([type, symbol]) => {
+    const button = document.createElement("button");
+    button.className = "choice";
+    button.innerHTML = `<span class="symbol">${symbol}</span>${type}`;
+
+    button.addEventListener("click", () => {
+      checkpoint();
+      state.pattern = type;
+      updatePatternSelection(button);
+      render();
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+function updatePatternSelection(button) {
+  document.querySelectorAll("#patternGrid .choice").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+}
+
+buildPatternPicker();
+
+
+/* =========================================================
+   BACKGROUND CONTROLS
+========================================================= */
+
+function bindStateInput(id, property, type = "string") {
+  const element = document.getElementById(id);
+
+  element.addEventListener("input", () => {
+    state[property] = type === "number"
+      ? Number(element.value)
+      : element.value;
+
+    updateRangeLabels();
+    render();
+  });
+
+  element.addEventListener("change", checkpoint);
+}
+
+bindStateInput("bgColor1", "bg1");
+bindStateInput("bgColor2", "bg2");
+bindStateInput("bgAngle", "angle", "number");
+
+bindStateInput("patternColor", "patternColor");
+bindStateInput("patternSize", "patternSize", "number");
+bindStateInput("patternOpacity", "patternOpacity", "number");
+bindStateInput("patternMovement", "patternMovement");
+bindStateInput("patternSpeed", "patternSpeed", "number");
+
+bindStateInput("glow", "glow", "number");
+bindStateInput("vignette", "vignette", "number");
+bindStateInput("grain", "grain", "number");
+bindStateInput("sparkles", "sparkles", "number");
+
+document.getElementById("frameToggle").addEventListener("change", event => {
+  state.frame = event.target.checked;
+  checkpoint();
+  render();
+});
+
+
+/* =========================================================
+   PACKS
+========================================================= */
+
+document.querySelectorAll("[data-pack]").forEach(button => {
+  button.addEventListener("click", () => {
+    const type = button.dataset.pack;
+    const amount = Number(document.getElementById("packCount").value);
+
+    checkpoint();
+
+    for (let i = 0; i < amount; i++) {
+      const sticker = makeSticker(
+        type,
+        random(70, W - 70),
+        random(70, H - 70),
+        random(45, 105)
+      );
+
+      sticker.color1 = type === "cloud" ? "#ffffff" :
+        type === "star" ? "#ffe7a3" :
+        type === "flower" ? "#f4a7bd" :
+        ["#f6a8a8", "#f5d58e", "#bba9e8", "#a9d9c1"][i % 4];
+
+      sticker.color2 = "#fff0d8";
+      sticker.color3 = "#9a6b65";
+
+      objects.push(sticker);
+    }
+
+    selectedId = null;
+    renderLayers();
+    render();
+  });
+});
+
+document.getElementById("packCount").addEventListener("input", updateRangeLabels);
+
+
+/* =========================================================
+   LAYERS
+========================================================= */
+
+function renderLayers() {
+  const list = document.getElementById("layerList");
+  list.innerHTML = "";
+
+  [...objects].reverse().forEach(object => {
+    const item = document.createElement("div");
+    item.className = "layer" + (object.id === selectedId ? " selected" : "");
+
+    const name = object.type === "text"
+      ? object.content.slice(0, 20) || "Text"
+      : object.type;
+
+    const select = document.createElement("span");
+    select.className = "layer-name";
+    select.textContent = name;
+    select.addEventListener("click", () => {
+      selectedId = object.id;
+      syncSelectedControls();
+      renderLayers();
+      render();
+    });
+
+    const lock = document.createElement("button");
+    lock.textContent = object.locked ? "🔒" : "🔓";
+    lock.title = "Lock or unlock";
+    lock.addEventListener("click", () => {
+      object.locked = !object.locked;
+      checkpoint();
+      renderLayers();
+    });
+
+    const up = document.createElement("button");
+    up.textContent = "↑";
+    up.title = "Move layer up";
+    up.addEventListener("click", () => {
+      const index = objects.findIndex(o => o.id === object.id);
+      if (index < objects.length - 1) {
+        [objects[index], objects[index + 1]] =
+          [objects[index + 1], objects[index]];
+        checkpoint();
+        renderLayers();
+        render();
+      }
+    });
+
+    const down = document.createElement("button");
+    down.textContent = "↓";
+    down.title = "Move layer down";
+    down.addEventListener("click", () => {
+      const index = objects.findIndex(o => o.id === object.id);
+      if (index > 0) {
+        [objects[index], objects[index - 1]] =
+          [objects[index - 1], objects[index]];
+        checkpoint();
+        renderLayers();
+        render();
+      }
+    });
+
+    const remove = document.createElement("button");
+    remove.textContent = "×";
+    remove.title = "Delete layer";
+    remove.addEventListener("click", () => {
+      objects = objects.filter(o => o.id !== object.id);
+      if (selectedId === object.id) selectedId = null;
+      checkpoint();
+      renderLayers();
+      render();
+    });
+
+    item.append(select, lock, up, down, remove);
+    list.appendChild(item);
+  });
+
+  if (!objects.length) {
+    list.innerHTML = '<p>No stickers or text yet</p>';
+  }
+}
+
+
+/* =========================================================
+   DUPLICATE AND DELETE
+========================================================= */
+
+document.getElementById("duplicateBtn").addEventListener("click", () => {
+  const selected = getSelected();
+  if (!selected) return;
+
+  checkpoint();
+
+  const copy = JSON.parse(JSON.stringify(selected));
+  copy.id = uid();
+  copy.x += 35;
+  copy.y += 35;
+
+  objects.push(copy);
+  selectedId = copy.id;
+
+  syncSelectedControls();
+  renderLayers();
+  render();
+});
+
+document.getElementById("deleteBtn").addEventListener("click", () => {
+  if (!selectedId) return;
+
+  objects = objects.filter(o => o.id !== selectedId);
+  selectedId = null;
+
+  checkpoint();
+  renderLayers();
+  render();
+});
+
+
+/* =========================================================
+   RANDOMIZE AND CLEAR
+========================================================= */
+
+document.getElementById("randomBtn").addEventListener("click", () => {
+  checkpoint();
+
+  const scene = scenes[Math.floor(random(0, scenes.length))];
+
+  state.bg1 = scene.a;
+  state.bg2 = scene.b;
+  state.angle = Math.floor(random(0, 360));
+
+  state.pattern = patternTypes[Math.floor(random(0, patternTypes.length))][0];
+  state.patternColor = "#ffffff";
+  state.patternSize = Math.floor(random(35, 100));
+  state.patternOpacity = Math.floor(random(15, 45));
+
+  objects = [];
+
+  const count = Math.floor(random(3, 9));
+
+  for (let i = 0; i < count; i++) {
+    const type = stickerTypes[Math.floor(random(0, stickerTypes.length))];
+    const sticker = makeSticker(type, random(80, W - 80), random(80, H - 80), random(65, 150));
+
+    sticker.color1 = [
+      "#f5a9a9", "#e8c5f0", "#f7d88c",
+      "#a9d9c1", "#a9c9ed", "#f0b9d0"
+    ][i % 6];
+
+    sticker.animation = ["none", "float", "pulse"][i % 3];
+    objects.push(sticker);
+  }
+
+  selectedId = null;
+  syncControls();
+  renderLayers();
+  render();
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("Clear all stickers and text?")) return;
+
+  checkpoint();
+  objects = [];
+  selectedId = null;
+  renderLayers();
+  render();
+});
+
+
+/* =========================================================
+   APPLY ANIMATED BACKGROUND TO PAGE
+========================================================= */
+
+function applyBackgroundToPage() {
+  if (!pageBackgroundCanvas) {
+    pageBackgroundCanvas = document.createElement("canvas");
+    pageBackgroundCanvas.id = "appliedBackground";
+    pageBackgroundCanvas.width = W;
+    pageBackgroundCanvas.height = H;
+
+    Object.assign(pageBackgroundCanvas.style, {
+      position: "fixed",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      zIndex: "0",
+      pointerEvents: "none"
+    });
+
+    document.body.prepend(pageBackgroundCanvas);
+
+    document.body.style.position = "relative";
+    document.body.style.background = "transparent";
+
+    document.querySelectorAll("body > *:not(#appliedBackground)").forEach(element => {
+      element.style.position = "relative";
+      element.style.zIndex = "1";
+    });
+  }
+
+  // Capture a completely separate copy. Later editor changes do not alter it.
+  appliedBackgroundSnapshot = {
+    objects: JSON.parse(JSON.stringify(objects)),
+    state: JSON.parse(JSON.stringify(state))
+  };
+  pageBackgroundActive = true;
+  drawAppliedBackgroundSnapshot();
+
+  const button = document.getElementById("applyBtn");
+  button.textContent = "Applied ✓";
+
+  setTimeout(() => {
+    button.textContent = "Apply to page";
+  }, 1600);
+}
+
+document.getElementById("applyBtn").addEventListener("click", applyBackgroundToPage);
+document.getElementById("applyBtn2").addEventListener("click", applyBackgroundToPage);
+
+
+/* =========================================================
+   DOWNLOAD PNG
+========================================================= */
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  const exportCanvas = document.createElement("canvas");
+  exportCanvas.width = W;
+  exportCanvas.height = H;
+
+  const exportContext = exportCanvas.getContext("2d");
+
+  document.fonts.ready.then(() => {
+    drawScene(exportContext, animationTime, false);
+
+    const link = document.createElement("a");
+    link.download = "my-background.png";
+    link.href = exportCanvas.toDataURL("image/png");
+    link.click();
+  });
+});
+
+
+/* =========================================================
+   SAVE AND LOAD
+========================================================= */
+
+const SAVE_KEY = "backgroundStudioProject_v5";
+const LOCKER_KEY = "backgroundStudioWallpaperLocker_v1";
+
+function readWallpaperLocker() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCKER_KEY) || "[]");
+  } catch (error) {
+    return [];
+  }
+}
+
+function makeWallpaperThumbnail() {
+  const thumbnailCanvas = document.createElement("canvas");
+  thumbnailCanvas.width = W;
+  thumbnailCanvas.height = H;
+  drawScene(thumbnailCanvas.getContext("2d"), animationTime, false);
+  return thumbnailCanvas.toDataURL("image/jpeg", 0.78);
+}
+
+function saveWallpaperToLocker(name) {
+  const cleanName = (name || "").trim();
+  if (!cleanName) {
+    alert("Give your wallpaper a name first");
+    return;
+  }
+
+  const locker = readWallpaperLocker();
+  const snapshot = {
+    id: "wallpaper_" + Date.now() + "_" + Math.floor(Math.random() * 100000),
+    name: cleanName,
+    createdAt: new Date().toLocaleString(),
+    thumbnail: makeWallpaperThumbnail(),
+    project: {
+      objects: JSON.parse(JSON.stringify(objects)),
+      state: JSON.parse(JSON.stringify(state)),
+      nextId
+    }
+  };
+
+  locker.unshift(snapshot);
+
+  try {
+    localStorage.setItem(LOCKER_KEY, JSON.stringify(locker));
+    document.getElementById("wallpaperNameInput").value = "";
+    renderWallpaperLocker();
+    const button = document.getElementById("saveWallpaperBtn");
+    button.textContent = "Saved ✓";
+    setTimeout(() => button.textContent = "＋ Save current wallpaper", 1400);
+  } catch (error) {
+    alert("Your browser storage is full — try deleting an old wallpaper first");
+  }
+}
+
+function renderWallpaperLocker() {
+  const grid = document.getElementById("lockerGrid");
+  const locker = readWallpaperLocker();
+  grid.innerHTML = "";
+
+  if (!locker.length) {
+    grid.innerHTML = '<div class="locker-empty">Your locker is empty for now ✿<br>Save your first wallpaper above</div>';
+    return;
+  }
+
+  locker.forEach(saved => {
+    const card = document.createElement("article");
+    card.className = "wallpaper-card";
+
+    const image = document.createElement("img");
+    image.className = "wallpaper-thumb";
+    image.src = saved.thumbnail;
+    image.alt = saved.name;
+
+    const info = document.createElement("div");
+    info.className = "wallpaper-info";
+
+    const name = document.createElement("div");
+    name.className = "wallpaper-name";
+    name.textContent = saved.name;
+
+    const date = document.createElement("div");
+    date.className = "wallpaper-date";
+    date.textContent = saved.createdAt || "Saved wallpaper";
+
+    const actions = document.createElement("div");
+    actions.className = "wallpaper-actions";
+
+    const load = document.createElement("button");
+    load.className = "load-wallpaper";
+    load.textContent = "Open";
+    load.addEventListener("click", () => {
+      loadWallpaperFromLocker(saved.id);
+    });
+
+    const rename = document.createElement("button");
+    rename.textContent = "Rename";
+    rename.addEventListener("click", () => {
+      const updatedName = prompt("Rename this wallpaper:", saved.name);
+      if (!updatedName || !updatedName.trim()) return;
+
+      const current = readWallpaperLocker();
+      const target = current.find(item => item.id === saved.id);
+      if (target) {
+        target.name = updatedName.trim().slice(0, 45);
+        localStorage.setItem(LOCKER_KEY, JSON.stringify(current));
+        renderWallpaperLocker();
+      }
+    });
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      if (!confirm('Delete "' + saved.name + '" from your locker?')) return;
+
+      const updated = readWallpaperLocker().filter(item => item.id !== saved.id);
+      localStorage.setItem(LOCKER_KEY, JSON.stringify(updated));
+      renderWallpaperLocker();
+    });
+
+    actions.append(load, rename, remove);
+    info.append(name, date, actions);
+    card.append(image, info);
+    grid.appendChild(card);
+  });
+}
+
+function loadWallpaperFromLocker(id) {
+  const saved = readWallpaperLocker().find(item => item.id === id);
+  if (!saved || !saved.project) return;
+
+  objects = JSON.parse(JSON.stringify(saved.project.objects || []));
+  Object.assign(state, saved.project.state || {});
+  nextId = saved.project.nextId || 1;
+  selectedId = null;
+
+  syncControls();
+  renderLayers();
+  checkpoint();
+  render();
+
+  document.getElementById("lockerOverlay").classList.remove("open");
+  document.getElementById("lockerOverlay").setAttribute("aria-hidden", "true");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  document.getElementById("lockerOverlay").classList.add("open");
+  document.getElementById("lockerOverlay").setAttribute("aria-hidden", "false");
+  renderWallpaperLocker();
+  document.getElementById("wallpaperNameInput").focus();
+});
+
+document.getElementById("lockerBtn").addEventListener("click", () => {
+  document.getElementById("lockerOverlay").classList.add("open");
+  document.getElementById("lockerOverlay").setAttribute("aria-hidden", "false");
+  renderWallpaperLocker();
+});
+
+document.getElementById("closeLockerBtn").addEventListener("click", () => {
+  document.getElementById("lockerOverlay").classList.remove("open");
+  document.getElementById("lockerOverlay").setAttribute("aria-hidden", "true");
+});
+
+document.getElementById("saveWallpaperBtn").addEventListener("click", () => {
+  saveWallpaperToLocker(document.getElementById("wallpaperNameInput").value);
+});
+
+document.getElementById("wallpaperNameInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    saveWallpaperToLocker(event.target.value);
+  }
+});
+
+document.getElementById("lockerOverlay").addEventListener("click", event => {
+  if (event.target.id === "lockerOverlay") {
+    event.currentTarget.classList.remove("open");
+    event.currentTarget.setAttribute("aria-hidden", "true");
+  }
+});
+
+document.getElementById("loadBtn").addEventListener("click", () => {
+  const saved = localStorage.getItem(SAVE_KEY);
+
+  if (!saved) {
+    alert("You don't have a saved project yet");
+    return;
+  }
+
+  try {
+    const data = JSON.parse(saved);
+
+    objects = data.objects || [];
+    Object.assign(state, data.state || {});
+    nextId = data.nextId || 1;
+    selectedId = null;
+
+    syncControls();
+    renderLayers();
+    checkpoint();
+    render();
+  } catch (error) {
+    alert("That save couldn't be loaded");
+  }
+});
+
+document.getElementById("deleteSaveBtn").addEventListener("click", () => {
+  localStorage.removeItem(SAVE_KEY);
+});
+
+
+/* =========================================================
+   FULLSCREEN PREVIEW
+========================================================= */
+
+function openFullscreenPreview() {
+  const overlay = document.getElementById("fullscreenOverlay");
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden", "false");
+  document.documentElement.classList.add("fullscreen-open");
+  document.body.classList.add("fullscreen-open");
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  render();
+  requestAnimationFrame(() => {
+    render();
+  });
+}
+
+function closeFullscreenPreview() {
+  const overlay = document.getElementById("fullscreenOverlay");
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden", "true");
+  document.documentElement.classList.remove("fullscreen-open");
+  document.body.classList.remove("fullscreen-open");
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+}
+
+document.getElementById("fullscreenBtn").addEventListener("click", openFullscreenPreview);
+document.getElementById("exitFullscreenBtn").addEventListener("click", closeFullscreenPreview);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeFullscreenPreview();
+    document.getElementById("lockerOverlay").classList.remove("open");
+    document.getElementById("lockerOverlay").setAttribute("aria-hidden", "true");
+  }
+});
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    document.querySelectorAll(".panel").forEach(panel => {
+      panel.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    document.getElementById(button.dataset.tab).classList.add("active");
+  });
+});
+
+
+/* =========================================================
+   HOLD-TO-SCROLL BUTTON
+========================================================= */
+
+const holdScrollButton = document.getElementById("holdScroll");
+let holdScrollActive = false;
+
+function scrollWhileHeld() {
+  if (!holdScrollActive) return;
+
+  window.scrollBy({
+    top: 7,
+    behavior: "instant"
+  });
+
+  requestAnimationFrame(scrollWhileHeld);
+}
+
+holdScrollButton.addEventListener("pointerdown", event => {
+  event.preventDefault();
+  holdScrollActive = true;
+  holdScrollButton.setPointerCapture(event.pointerId);
+  scrollWhileHeld();
+});
+
+function stopHoldScroll() {
+  holdScrollActive = false;
+}
+
+holdScrollButton.addEventListener("pointerup", stopHoldScroll);
+holdScrollButton.addEventListener("pointercancel", stopHoldScroll);
+holdScrollButton.addEventListener("lostpointercapture", stopHoldScroll);
+
+
+/* =========================================================
+   CONTROL SYNC
+========================================================= */
+
+function syncControls() {
+  document.getElementById("bgColor1").value = state.bg1;
+  document.getElementById("bgColor2").value = state.bg2;
+  document.getElementById("bgAngle").value = state.angle;
+
+  document.getElementById("patternColor").value = state.patternColor;
+  document.getElementById("patternSize").value = state.patternSize;
+  document.getElementById("patternOpacity").value = state.patternOpacity;
+  document.getElementById("patternMovement").value = state.patternMovement;
+  document.getElementById("patternSpeed").value = state.patternSpeed;
+
+  document.getElementById("glow").value = state.glow;
+  document.getElementById("vignette").value = state.vignette;
+  document.getElementById("grain").value = state.grain;
+  document.getElementById("sparkles").value = state.sparkles;
+  document.getElementById("frameToggle").checked = state.frame;
+
+  updateRangeLabels();
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+createGrain();
+syncControls();
+renderLayers();
+checkpoint();
+render();
+
+</script>
+</body>
+</html>
